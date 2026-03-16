@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
     "build": "vite build",
+    "create-icon": "node scripts/create-icon.js",
     "dist": "vite build && electron-builder",
     "preview": "vite preview"
   },
@@ -31,11 +32,27 @@
   "build": {
     "appId": "com.gpthub.app",
     "productName": "GPT Hub",
+    "icon": "assets/icon.icns",
     "mac": {
       "category": "public.app-category.productivity",
       "target": [
-        { "target": "dmg", "arch": ["arm64", "x64"] }
-      ]
+        { "target": "dmg", "arch": ["universal"] }
+      ],
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "title": "GPT Hub",
+      "icon": "assets/icon.icns",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        { "x": 150, "y": 185, "type": "file" },
+        { "x": 390, "y": 185, "type": "link", "path": "/Applications" }
+      ],
+      "iconSize": 100
     },
     "files": ["dist/**/*", "electron/**/*", "package.json"],
     "directories": { "output": "release" }
