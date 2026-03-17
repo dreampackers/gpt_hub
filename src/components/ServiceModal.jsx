@@ -2,14 +2,39 @@ import { useState, useEffect } from 'react'
 import useStore from '../store'
 
 const COLORS = [
-  '#FF453A', '#FF9F0A', '#FFD60A', '#30D158', '#5AC8FA',
-  '#0A84FF', '#5856D6', '#BF5AF2', '#FF375F', '#636366',
-  '#10A37F', '#CC785C', '#4285F4', '#F24E1E', '#24292E',
+  // Reds & Pinks
+  '#FF453A', '#FF375F', '#FF6B6B', '#E91E63', '#AD1457',
+  // Oranges & Yellows
+  '#FF9F0A', '#FF8E53', '#FFD60A', '#F39C12', '#FFC300',
+  // Greens
+  '#30D158', '#2ECC71', '#1ABC9C', '#27AE60', '#10A37F',
+  // Blues
+  '#5AC8FA', '#0A84FF', '#4285F4', '#3498DB', '#00B4D8', '#023E8A',
+  // Purples
+  '#5856D6', '#BF5AF2', '#9B59B6', '#8E44AD', '#533483',
+  // Browns & Neutrals
+  '#CC785C', '#A0522D', '#636366', '#3A3A3C', '#24292E',
+  // Specials
+  '#F24E1E', '#4A154B', '#3ECF8E', '#5E6AD2', '#20B2AA',
 ]
 
 const EMOJIS = [
-  '🔗','💬','✨','🤖','🔍','📝','⚡','🎯','💻','🐙',
-  '🎨','📊','🌐','🚀','💡','📦','🛡️','⚙️','🔑','📱',
+  // AI & Tech
+  '🤖','💬','✨','🧠','🔍','💡','🔬','🤯','👁️','🎙️',
+  // Productivity
+  '📝','⚡','🎯','📅','✅','🗂️','📋','📌','⏰','🗒️',
+  // Dev & Code
+  '💻','🐙','🔧','⚙️','🛠️','🖥️','💾','📟','🔌','🐛',
+  // Design
+  '🎨','🖌️','✏️','🖼️','🎭','🎬','📸','🎵','🎪','🖊️',
+  // Data & Analytics
+  '📊','📈','📉','🗄️','💽','🔢','📐','🧮','📡','🔭',
+  // Communication
+  '📧','📱','📞','🔔','💌','🗣️','👥','🤝','📢','🌐',
+  // Finance & Business
+  '💰','💳','💹','🏦','💼','🏢','🏆','🎁','🎖️','📄',
+  // Other
+  '🚀','🌟','⭐','🔑','🛡️','📦','🔗','🌈','🔮','🧩',
 ]
 
 export default function ServiceModal({ service, categories, defaultCategoryId, onClose }) {
@@ -20,6 +45,7 @@ export default function ServiceModal({ service, categories, defaultCategoryId, o
     name:        service?.name        ?? '',
     url:         service?.url         ?? '',
     description: service?.description ?? '',
+    prompt:      service?.prompt      ?? '',
     emoji:       service?.emoji       ?? '🔗',
     color:       service?.color       ?? '#0A84FF',
     categoryId:  service?.categoryId  ?? defaultCategoryId ?? '',
@@ -104,6 +130,22 @@ export default function ServiceModal({ service, categories, defaultCategoryId, o
               value={form.description}
               onChange={(e) => set('description', e.target.value)}
             />
+          </label>
+
+          {/* Prompt */}
+          <label className="form-label">
+            프롬프트
+            <div className="textarea-wrapper">
+              <textarea
+                className="form-input form-textarea"
+                placeholder={"이 서비스를 열 때 사용할 기본 프롬프트를 입력하세요.\n예) 너는 시니어 개발자야. 항상 한국어로 대답해줘."}
+                value={form.prompt}
+                onChange={(e) => set('prompt', e.target.value)}
+              />
+              {form.prompt && (
+                <span className="textarea-count">{form.prompt.length}자</span>
+              )}
+            </div>
           </label>
 
           {/* Category */}

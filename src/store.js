@@ -46,6 +46,7 @@ const useStore = create(
               emoji: '🔗',
               color: '#636366',
               description: '',
+              prompt: '',
               categoryId: null,
               ...data,
             },

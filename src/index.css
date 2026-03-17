@@ -589,6 +589,35 @@ select.form-input option { background: var(--bg2); }
   overflow: hidden;
 }
 
+/* Prompt textarea */
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+  max-height: 220px;
+  line-height: 1.5;
+  font-family: inherit;
+}
+
+.textarea-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.textarea-count {
+  align-self: flex-end;
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+
+/* Category tab drag overlay */
+.tab-drag-overlay {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  cursor: grabbing;
+  scale: 1.05;
+}
+
 .form-error {
   font-size: 13px;
   color: var(--danger);
